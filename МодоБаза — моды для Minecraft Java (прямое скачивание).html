@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МодоБаза — моды для Minecraft Java</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--bg2:#161b22;--bg3:#1f2733;--line:#2d3746;--txt:#e6edf3;--dim:#8b98a5;--grn:#3fb950;--grn2:#2ea043;--grndk:#11321c}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:var(--bg2);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.hd{display:flex;align-items:center;gap:22px;padding:12px 0;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:800;color:var(--grn);white-space:nowrap;cursor:pointer}
+.logo span{color:var(--txt)}
+nav{display:flex;gap:4px}
+nav a{padding:8px 14px;border-radius:8px;color:var(--dim);font-weight:600;font-size:14px}
+nav a:hover{background:var(--bg3);color:var(--txt)}
+nav a.act{background:var(--grndk);color:var(--grn)}
+.sbox{display:flex;gap:8px;margin-left:auto}
+.sbox input{background:var(--bg3);border:1px solid var(--line);color:var(--txt);padding:9px 14px;border-radius:8px;width:230px;font-size:14px;outline:none}
+.sbox input:focus{border-color:var(--grn)}
+.sbox button{background:var(--grn2);color:#fff;border:none;padding:9px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px}
+.sbox button:hover{filter:brightness(1.1)}
+.hero{background:linear-gradient(135deg,#0b2e14 0%,#0d1117 60%);border-bottom:1px solid var(--line);padding:56px 0;text-align:center}
+.hero h1{font-size:34px;margin-bottom:12px}
+.hero h1 b{color:var(--grn)}
+.hero p{color:var(--dim);max-width:620px;margin:0 auto 26px;font-size:16px;line-height:1.55}
+.hsearch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hsearch input{background:var(--bg2);border:1px solid var(--line);color:var(--txt);padding:13px 18px;border-radius:10px;width:340px;font-size:15px;outline:none}
+.hsearch input:focus{border-color:var(--grn)}
+.hsearch button{background:var(--grn2);color:#fff;border:none;padding:13px 30px;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px}
+.stats{display:flex;gap:14px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 26px}
+.stat b{display:block;font-size:24px;color:var(--grn)}
+.stat span{color:var(--dim);font-size:13px}
+section{padding:38px 0}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.sec-h h2{font-size:22px}
+.sec-h .more{color:var(--grn);font-weight:600;font-size:14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:8px}
+.card:hover{border-color:var(--grn);transform:translateY(-2px)}
+.card .top{display:flex;align-items:center;gap:8px}
+.card .ic{font-size:20px}
+.card h3{font-size:15px;line-height:1.3}
+.card .desc{color:var(--dim);font-size:13px;line-height:1.5;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--bg3);color:var(--dim);border-radius:6px;padding:3px 9px;font-size:11.5px;font-weight:600}
+.tag.cat{color:var(--grn)}
+.tag.nemo{background:#3a2a00;color:#f0b429}
+.badge-nemo{display:inline-block;background:#3a2a00;color:#f0b429;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+.cats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.cat-tile{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px 14px;text-align:center;cursor:pointer;transition:.15s}
+.cat-tile:hover{border-color:var(--grn);transform:translateY(-2px)}
+.cat-tile .ci{font-size:30px;margin-bottom:8px}
+.cat-tile b{display:block;font-size:14px}
+.cat-tile span{color:var(--dim);font-size:12px}
+.nemo-box{background:linear-gradient(135deg,#2b2200,#161b22);border:1px solid #5c4a10;border-radius:14px;padding:22px;margin-bottom:30px}
+.nemo-box h2{color:#f0b429;font-size:20px;margin-bottom:6px}
+.nemo-box p{color:var(--dim);font-size:14px;margin-bottom:16px}
+.mods-line{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:var(--bg3);border:1px solid var(--line);border-radius:20px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.pill:hover{border-color:var(--grn);color:var(--grn)}
+.crumb{color:var(--dim);font-size:13px;margin:20px 0 4px}
+.crumb a{color:var(--grn);cursor:pointer}
+h1.pg{font-size:26px;margin:8px 0 18px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.filters select{background:var(--bg3);border:1px solid var(--line);color:var(--txt);padding:9px 12px;border-radius:8px;font-size:13px;outline:none}
+.found-info{color:var(--dim);font-size:14px;margin-bottom:14px}
+.pager{display:flex;gap:8px;justify-content:center;margin:26px 0;flex-wrap:wrap}
+.pager button{background:var(--bg3);border:1px solid var(--line);color:var(--txt);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+.pager button.on{background:var(--grn2);border-color:var(--grn2);color:#fff;font-weight:700}
+.pager button:hover:not(.on){border-color:var(--grn)}
+.modpage{display:grid;grid-template-columns:1fr 300px;gap:24px;margin-top:8px}
+.mod-main{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:26px}
+.mod-main h1{font-size:26px;margin-bottom:14px}
+.mod-main .desc{line-height:1.65;color:#c9d4de;margin-bottom:20px}
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h4{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv span{color:var(--dim)}
+.kv b{font-weight:600;text-align:right}
+.similar .card{padding:12px}
+.similar .card .desc{display:none}
+.empty{text-align:center;padding:60px 0;color:var(--dim)}
+.empty .big{font-size:46px;margin-bottom:12px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0;color:var(--dim);font-size:13px;text-align:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--grndk);border:1px solid var(--grn);color:var(--grn);padding:12px 22px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:100;pointer-events:none}
+.toast.show{opacity:1}
+
+.setbox{display:flex;gap:6px;align-items:center}
+.setbox select{background:var(--bg3);border:1px solid var(--line);color:var(--txt);padding:9px 8px;border-radius:8px;font-size:13px;outline:none;cursor:pointer;max-width:150px}
+.dlbtn{margin-left:auto;background:var(--grn2);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.dlbtn:hover{filter:brightness(1.15)}
+.dlbtn:disabled{opacity:.55;cursor:wait}
+.dlbig{display:block;width:100%;background:var(--grn2);color:#fff;border:none;border-radius:10px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+.dlbig:hover{filter:brightness(1.1)}
+.dlbig:disabled{opacity:.55;cursor:wait}
+.dlnote{color:var(--dim);font-size:12px;margin-top:9px;line-height:1.45}
+@media(max-width:760px){.modpage{grid-template-columns:1fr}.hd .sbox{width:100%;margin-left:0}.sbox input{flex:1}.hd .setbox{width:100%;justify-content:space-between}.setbox select{flex:1;max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <div class="logo" onclick="go('#/')">⛏ Модо<span>База</span></div>
+  <nav>
+    <a data-nav="home" onclick="go('#/')">Главная</a>
+    <a data-nav="catalog" onclick="go('#/catalog')">Каталог</a>
+    <a data-nav="cats" onclick="go('#/categories')">Категории</a>
+  </nav>
+  <div class="setbox"><select id="gvsel" title="Версия игры"><option value="">Любая (последняя)</option><option value="1.21.4">Minecraft 1.21.4</option><option value="1.21.1">Minecraft 1.21.1</option><option value="1.20.1">Minecraft 1.20.1</option><option value="1.19.2">Minecraft 1.19.2</option><option value="1.18.2">Minecraft 1.18.2</option><option value="1.16.5">Minecraft 1.16.5</option><option value="1.12.2">Minecraft 1.12.2</option><option value="1.7.10">Minecraft 1.7.10</option></select><select id="ldsel" title="Загрузчик модов"><option value="auto">Загрузчик: авто</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">Neoforge</option><option value="quilt">Quilt</option></select></div>
+    <div class="sbox">
+    <input id="hsearch" placeholder="Поиск мода..." onkeydown="if(event.key==='Enter')doSearch()">
+    <button onclick="doSearch()">Найти</button>
+  </div>
+</div></header>
+<div id="app"></div>
+<footer><div class="wrap">МодоБаза · офлайн-каталог модов для Minecraft Java Edition · 230 модов внутри</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const DATA = {"cats": {"tech": "Технологии", "magic": "Магия", "adv": "Приключения", "mobs": "Мобы", "decor": "Декор и мебель", "opt": "Оптимизация", "util": "Утилиты", "food": "Еда и фермерство", "rpg": "RPG и бой", "transport": "Транспорт", "gfx": "Графика", "world": "Миры и биомы"}, "icons": {"tech": "⚙️", "magic": "✨", "adv": "🗺️", "mobs": "🐺", "decor": "🪑", "opt": "⚡", "util": "🧰", "food": "🍎", "rpg": "⚔️", "transport": "🚂", "gfx": "🎨", "world": "🌍"}, "mods": [{"n": "Nemo's Inventory Sorting", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.19.2 — 1.21.11", "d": "Кнопки сортировки инвентаря: от А до Я, переложить всё сразу, поиск по предметам в сундуках. Более 2,5 млн загрузок.", "nemo": true}, {"n": "Nemo's Creatures", "c": "mobs", "l": "Fabric", "v": "1.20.x — 1.21.x", "d": "Более 85 новых мобов: биомные варианты знакомых существ и совершенно новые создания, плюс система улучшений через шаблоны.", "nemo": true}, {"n": "Nemo's Backpacks", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.20.1 — 1.21.1", "d": "Рюкзаки, максимально близкие к ванильному стилю игры: носите с собой дополнительные слоты инвентаря.", "nemo": true}, {"n": "Nemo's Ambience", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21.2", "d": "Падающие листья с деревьев и частицы атмосферы — мир становится живее. Список блоков можно расширять тегами.", "nemo": true}, {"n": "Nemo's Transit Expansion", "c": "transport", "l": "Fabric, Forge", "v": "1.17.1 — 1.20.1", "d": "Аддон для Minecraft Transit Railway: паровоз D51, метропоезд DK3, объёмные рельсы и поддержка полигональных моделей.", "nemo": true}, {"n": "Sodium", "c": "opt", "l": "Fabric, Quilt", "v": "1.16 — 1.21", "d": "Самый популярный ускоритель графики: в разы больше FPS без потери картинки.", "nemo": false}, {"n": "Lithium", "c": "opt", "l": "Fabric, Quilt", "v": "1.16 — 1.21", "d": "Ускоряет игровую логику: тики, физику мобов и физику блоков.", "nemo": false}, {"n": "FerriteCore", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Снижает расход оперативной памяти за счёт умного хранения данных блоков.", "nemo": false}, {"n": "Entity Culling", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Не рендерит сущности за стенами — большой прирост FPS на фермах.", "nemo": false}, {"n": "ImmediatelyFast", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Ускоряет отрисовку интерфейсов, текста и частиц.", "nemo": false}, {"n": "ModernFix", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.20", "d": "Сокращает время запуска больших сборок и лечит лаги.", "nemo": false}, {"n": "Krypton", "c": "opt", "l": "Fabric", "v": "1.16 — 1.21", "d": "Оптимизирует сетевой код сервера — меньше лагов на multiplayer.", "nemo": false}, {"n": "Starlight", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.17 — 1.21", "d": "Переписывает расчёт освещения: свет считается в разы быстрее.", "nemo": false}, {"n": "Phosphor", "c": "opt", "l": "Fabric", "v": "1.12 — 1.19", "d": "Оптимизация освещения для старых версий игры.", "nemo": false}, {"n": "Dynamic FPS", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Снижает FPS и звуки, когда окно игры свёрнуто.", "nemo": false}, {"n": "Cull Leaves", "c": "opt", "l": "Fabric", "v": "1.16 — 1.20", "d": "Прозрачная листва без лишних граней — быстрее и красивее.", "nemo": false}, {"n": "More Culling", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.19 — 1.21", "d": "Прячет невидимые грани блоков, люков и воды.", "nemo": false}, {"n": "Embeddium", "c": "opt", "l": "Forge, NeoForge", "v": "1.16 — 1.21", "d": "Портированный Sodium для Forge — тот же прирост FPS.", "nemo": false}, {"n": "Oculus", "c": "opt", "l": "Forge, NeoForge", "v": "1.18 — 1.20", "d": "Поддержка шейдеров на Forge, аналог Iris.", "nemo": false}, {"n": "Canary", "c": "opt", "l": "Forge, NeoForge", "v": "1.18 — 1.20", "d": "Портированный Lithium для Forge.", "nemo": false}, {"n": "Rubidium", "c": "opt", "l": "Forge, NeoForge", "v": "1.18 — 1.20", "d": "Ещё один порт Sodium для Forge-сборок.", "nemo": false}, {"n": "Nvidium", "c": "opt", "l": "Fabric", "v": "1.20", "d": "Максимальный FPS на современных видеокартах NVIDIA.", "nemo": false}, {"n": "Debugify", "c": "opt", "l": "Fabric", "v": "1.19 — 1.21", "d": "Исправляет десятки официальных багов Mojang одним модом.", "nemo": false}, {"n": "Clumps", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Склеивает шары опыта — меньше сущностей, меньше лагов.", "nemo": false}, {"n": "Fast Leaf Decay", "c": "opt", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Листья опадают мгновенно после сруба ствола.", "nemo": false}, {"n": "Iris Shaders", "c": "gfx", "l": "Fabric", "v": "1.16 — 1.21", "d": "Поддержка шейдеров поверх Sodium: тени, мягкий свет, красивое небо.", "nemo": false}, {"n": "Distant Horizons", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "LOD-дальность: видит мир на сотни чанков без нагрузки на ПК.", "nemo": false}, {"n": "Continuity", "c": "gfx", "l": "Fabric", "v": "1.17 — 1.21", "d": "Соединяющиеся текстуры — стекло, стекло и стекло!", "nemo": false}, {"n": "Effective", "c": "gfx", "l": "Fabric", "v": "1.18 — 1.21", "d": "Водопады с брызгами, туман и пар над реками.", "nemo": false}, {"n": "Physics Mod", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Реалистичная физика: блоки разлетаются на осколки, мобы падают как тряпки.", "nemo": false}, {"n": "LambDynamicLights", "c": "gfx", "l": "Fabric", "v": "1.16 — 1.21", "d": "Динамический свет от факела в руке и лавовых вёдер.", "nemo": false}, {"n": "Enhanced Block Entities", "c": "gfx", "l": "Fabric", "v": "1.16 — 1.21", "d": "Сундуки и таблички как настоящие 3D-модели, рендер быстрее.", "nemo": false}, {"n": "Fresh Animations", "c": "gfx", "l": "Fabric", "v": "1.16 — 1.21", "d": "Живые анимации жителей, зомби и големов.", "nemo": false}, {"n": "Not Enough Animations", "c": "gfx", "l": "Fabric", "v": "1.16 — 1.21", "d": "Анимации третьего лица: карта, еда, сидение на ступеньках.", "nemo": false}, {"n": "First Person Model", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "От первого лица видно своё тело и руки с предметом.", "nemo": false}, {"n": "Better Third Person", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Свободная камера от третьего лица без клиппинга сквозь стены.", "nemo": false}, {"n": "Falling Leaves", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Осенние и обычные листья медленно падают с деревьев.", "nemo": false}, {"n": "Particle Rain", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.20 — 1.21", "d": "Красивый дождь, снег и погодные частицы.", "nemo": false}, {"n": "Sound Physics Remastered", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Реверберация и эхо в пещерах, приглушённые звуки за стенами.", "nemo": false}, {"n": "AmbientSounds 6", "c": "gfx", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Живые звуки природы: птицы, ветер, шум дождя по биомам.", "nemo": false}, {"n": "Presence Footsteps", "c": "gfx", "l": "Fabric", "v": "1.16 — 1.21", "d": "Реалистичные шаги по каждому типу блоков.", "nemo": false}, {"n": "JEI", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Just Enough Items — легендарный справочник рецептов и предметов.", "nemo": false}, {"n": "EMI", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Современная замена JEI с деревьями крафтов и вкладками.", "nemo": false}, {"n": "Roughly Enough Items", "c": "util", "l": "Fabric", "v": "1.16 — 1.21", "d": "Ещё один мощный справочник рецептов.", "nemo": false}, {"n": "Jade", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Показывает, на что смотришь: блок, мод, запас энергии, прогресс печки.", "nemo": false}, {"n": "The One Probe", "c": "util", "l": "Fabric, Forge", "v": "1.12 — 1.20", "d": "Аналог Jade в виде панели на экране.", "nemo": false}, {"n": "Xaero's Minimap", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Мини-карта с метками, мобами и координатами.", "nemo": false}, {"n": "Xaero's World Map", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Полноэкранная карта всего исследованного мира.", "nemo": false}, {"n": "JourneyMap", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Карта с трекингом маршрута и вейпоинтами.", "nemo": false}, {"n": "AppleSkin", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Показывает насыщение и точную питательность еды.", "nemo": false}, {"n": "Mouse Tweaks", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Удобное перетаскивание предметов мышью в инвентаре.", "nemo": false}, {"n": "Inventory Profiles Next", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Сортировка инвентаря и сундуков одной кнопкой.", "nemo": false}, {"n": "Controlling", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Поиск и сортировка в настройках клавиш.", "nemo": false}, {"n": "Light Overlay", "c": "util", "l": "Fabric", "v": "1.16 — 1.21", "d": "Показывает уровни освещения — где заспавнятся мобы.", "nemo": false}, {"n": "Shulker Box Tooltip", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Содержимое шалкеровых ящиков прямо в подсказке.", "nemo": false}, {"n": "Waystones", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Телепорт-камни между базами — больше не нужно бежать пешком.", "nemo": false}, {"n": "Gravestone Mod", "c": "util", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Могила сохраняет ваши вещи после смерти.", "nemo": false}, {"n": "Corpse", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "На месте смерти остаётся труп игрока с инвентарём.", "nemo": false}, {"n": "Traveler's Backpack", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Рюкзак с большим инвентарём, краном и кроватью.", "nemo": false}, {"n": "Sophisticated Backpacks", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Апгрейдимые рюкзаки: авто-подбор, сортировка, магнит.", "nemo": false}, {"n": "Torchmaster", "c": "util", "l": "Fabric, Forge", "v": "1.16 — 1.20", "d": "Мегафакел запрещает спавн мобов в радиусе.", "nemo": false}, {"n": "FTB Chunks", "c": "util", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Приват чанков, мини-карта команды и защита территории.", "nemo": false}, {"n": "FTB Ultimine", "c": "util", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Добыча нескольких блоков сразу зажатой клавишей.", "nemo": false}, {"n": "FTB Quests", "c": "util", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Система квестов для модпаков и серверов.", "nemo": false}, {"n": "KubeJS", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Скрипты на JavaScript: меняй рецепты и поведение игры.", "nemo": false}, {"n": "CraftTweaker", "c": "util", "l": "Fabric, Forge", "v": "1.12 — 1.21", "d": "Классический редактор рецептов и механик.", "nemo": false}, {"n": "AttributeFix", "c": "util", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Снимает скрытые лимиты на характеристики предметов.", "nemo": false}, {"n": "WorldEdit", "c": "util", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Мощный редактор мира: топоры, выделения, мгновенные постройки.", "nemo": false}, {"n": "Litematica", "c": "util", "l": "Fabric", "v": "1.14 — 1.21", "d": "Схемы построек и проекции для точной сборки.", "nemo": false}, {"n": "Replay Mod", "c": "util", "l": "Fabric", "v": "1.14 — 1.21", "d": "Запись и кинематографичный просмотр своих сессий.", "nemo": false}, {"n": "Freecam", "c": "util", "l": "Fabric", "v": "1.16 — 1.21", "d": "Свободная камера для обзора мира и скриншотов.", "nemo": false}, {"n": "Create", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Механизмы, конвейеры, вращение и поезда — самый красивый техно-мод.", "nemo": false}, {"n": "Create: Steam 'n' Rails", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Железнодорожное дополнение к Create: станции, сигналы, паровозы.", "nemo": false}, {"n": "Create Crafts & Additions", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Электричество для Create: генераторы и электромоторы.", "nemo": false}, {"n": "Create Deco", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Декоративные блоки в стиле Create.", "nemo": false}, {"n": "Create: Enchantment Industry", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Автоматизация зачарований и опытные фермы.", "nemo": false}, {"n": "Mekanism", "c": "tech", "l": "Fabric", "v": "1.12 — 1.21", "d": "Крупный техно-мод: энергоустановки, 5-кратные слитки, Meka-инструменты.", "nemo": false}, {"n": "Mekanism Generators", "c": "tech", "l": "Fabric", "v": "1.12 — 1.21", "d": "Реакторы, солнечные панели и ветряки для Mekanism.", "nemo": false}, {"n": "Industrial Foregoing", "c": "tech", "l": "Fabric", "v": "1.12 — 1.21", "d": "Автоматизация ферм: лазеры, дроны и конвейеры животных.", "nemo": false}, {"n": "Applied Energistics 2", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Цифровое хранилище с автокрафтом по запросу.", "nemo": false}, {"n": "Refined Storage", "c": "tech", "l": "Fabric", "v": "1.12 — 1.21", "d": "Простая цифровая логистика и автокрафт.", "nemo": false}, {"n": "Thermal Expansion", "c": "tech", "l": "Fabric", "v": "1.12 — 1.20", "d": "Классика техно: машины, энергия и переработка руд.", "nemo": false}, {"n": "Ender IO", "c": "tech", "l": "Fabric", "v": "1.12 — 1.20", "d": "Кабели, генераторы и доспехи в одном моде.", "nemo": false}, {"n": "Immersive Engineering", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Реалистичная индустрия: ЛЭП, коксовые печи, экскаваторы.", "nemo": false}, {"n": "GregTech CEu Modern", "c": "tech", "l": "Fabric", "v": "1.20", "d": "Хардкорная техно-сеть с сотнями машин и материалов.", "nemo": false}, {"n": "Industrial Craft 2", "c": "tech", "l": "Fabric", "v": "1.12", "d": "Классика: электричество, ядерная энергия и инструменты.", "nemo": false}, {"n": "BuildCraft", "c": "tech", "l": "Fabric", "v": "1.12", "d": "Трубы, шахтёрские буры и заводская логистика.", "nemo": false}, {"n": "PneumaticCraft: Repressurized", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Пневматика, дроны и прессование руд.", "nemo": false}, {"n": "Extreme Reactors", "c": "tech", "l": "Fabric", "v": "1.12 — 1.20", "d": "Большие ядерные реакторы и турбины.", "nemo": false}, {"n": "Draconic Evolution", "c": "tech", "l": "Fabric", "v": "1.12 — 1.20", "d": "Эндерская энергетика и оружие высшего порядка.", "nemo": false}, {"n": "Powah!", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Компактные и красивые генераторы энергии.", "nemo": false}, {"n": "Simply Jetpacks 2", "c": "tech", "l": "Fabric", "v": "1.12 — 1.21", "d": "Реактивные ранцы для техно-сборок.", "nemo": false}, {"n": "RFTools", "c": "tech", "l": "Fabric", "v": "1.12 — 1.20", "d": "Измерения, телепорты и полезные машины.", "nemo": false}, {"n": "XNet", "c": "tech", "l": "Fabric", "v": "1.12 — 1.20", "d": "Один кабель для всего: энергия, предметы и жидкости.", "nemo": false}, {"n": "Integrated Dynamics", "c": "tech", "l": "Fabric", "v": "1.12 — 1.21", "d": "Логические сети автоматизации на основе логики.", "nemo": false}, {"n": "Pipez", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Простые универсальные трубы для всего.", "nemo": false}, {"n": "CC: Tweaked (ComputerCraft)", "c": "tech", "l": "Fabric", "v": "1.16 — 1.21", "d": "Программируемые компьютеры и черепахи на Lua.", "nemo": false}, {"n": "OpenComputers", "c": "tech", "l": "Fabric", "v": "1.12", "d": "Компьютеры с реальными языками программирования.", "nemo": false}, {"n": "Storage Drawers", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Ящики-хранилища с быстрым доступом.", "nemo": false}, {"n": "Iron Chests", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.21", "d": "Железные, золотые и алмазные сундуки больших объёмов.", "nemo": false}, {"n": "Sophisticated Storage", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Апгрейдимые сундуки, бочки и ящики.", "nemo": false}, {"n": "Functional Storage", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Древесные ящики и рамки для компактного хранения.", "nemo": false}, {"n": "Silent Gear", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Инструменты и броня из собственных материалов.", "nemo": false}, {"n": "Tinkers' Construct", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.12 — 1.16", "d": "Ковка инструментов из сплавов с модификаторами.", "nemo": false}, {"n": "Botany Pots", "c": "tech", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Компактные умные грядки для любых культур.", "nemo": false}, {"n": "Mob Grinding Utils", "c": "tech", "l": "Fabric", "v": "1.12 — 1.20", "d": "Фермы мобов, спавнеры и вакуумные воронки.", "nemo": false}, {"n": "Botania", "c": "magic", "l": "Fabric, Forge", "v": "1.12 — 1.21", "d": "Магия цветов и природной энергии без «магического» интерфейса.", "nemo": false}, {"n": "Ars Nouveau", "c": "magic", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Своя система заклинаний, жезлов и магических существ.", "nemo": false}, {"n": "Occultism", "c": "magic", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Призыв духов, ритуалы и хранилища других измерений.", "nemo": false}, {"n": "Hexerei", "c": "magic", "l": "Fabric, Forge", "v": "1.18 — 1.20", "d": "Ведьмовство: метлы, котлы, алтари и тёмные ритуалы.", "nemo": false}, {"n": "Iron's Spells 'n Spellbooks", "c": "magic", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "RPG-магия с книгами заклинаний и школами стихий.", "nemo": false}, {"n": "Forbidden & Arcanus", "c": "magic", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Тайная магия, артефакты и мистические ритуалы.", "nemo": false}, {"n": "Astral Sorcery", "c": "magic", "l": "Fabric", "v": "1.12 — 1.19", "d": "Магия звёзд, созвездий и светящихся алтарей.", "nemo": false}, {"n": "Thaumcraft 6", "c": "magic", "l": "Fabric", "v": "1.12", "d": "Легендарная магия аспектов и таумономикона.", "nemo": false}, {"n": "Bewitchment", "c": "magic", "l": "Fabric", "v": "1.12", "d": "Ведьмы, котлы, проклятия и демонические пакты.", "nemo": false}, {"n": "Nature's Aura", "c": "magic", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Используй ауру природы, не разрушая её.", "nemo": false}, {"n": "EvilCraft", "c": "magic", "l": "Fabric", "v": "1.12 — 1.20", "d": "Тёмная магия: кровь, проклятия и зловещие машины.", "nemo": false}, {"n": "Psi", "c": "magic", "l": "Fabric", "v": "1.12", "d": "Магия через собственную систему программирования заклинаний.", "nemo": false}, {"n": "Enchanting Infuser", "c": "magic", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Выбирай чары сам, без рандома стола зачарований.", "nemo": false}, {"n": "Relics", "c": "magic", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Артефакты-реликвии с уникальными силами.", "nemo": false}, {"n": "Mahou Tsukai", "c": "magic", "l": "Fabric", "v": "1.16", "d": "Магия в стиле аниме: молнии, стрелы и барьеры.", "nemo": false}, {"n": "Mahoutsukai Compat", "c": "magic", "l": "Fabric", "v": "1.16", "d": "Совместимость и дополнения для Mahou Tsukai.", "nemo": false}, {"n": "Twilight Forest", "c": "adv", "l": "Fabric, Forge", "v": "1.12 — 1.21", "d": "Огромное сумеречное измерение с данжами и боссами.", "nemo": false}, {"n": "The Aether", "c": "adv", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Небесное измерение с парящими островами и данжами.", "nemo": false}, {"n": "Tropicraft", "c": "adv", "l": "Fabric", "v": "1.16 — 1.21", "d": "Тропический курортный мир с пляжами и вулканами.", "nemo": false}, {"n": "Blue Skies", "c": "adv", "l": "Fabric", "v": "1.16 — 1.20", "d": "Два новых измерения с уникальными боссами.", "nemo": false}, {"n": "Deeper and Darker", "c": "adv", "l": "Fabric, Forge, NeoForge", "v": "1.19 — 1.21", "d": "Измерение Otherside и продолжение темы Древнего города.", "nemo": false}, {"n": "L_Ender's Cataclysm", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Мощные боссы, данжи и оружие высшего уровня.", "nemo": false}, {"n": "Ice and Fire: Dragons", "c": "adv", "l": "Fabric, Forge", "v": "1.16 — 1.20", "d": "Драконы, гипогрифы и мифические существа.", "nemo": false}, {"n": "When Dungeons Arise", "c": "adv", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Гигантские подземелья прямо на поверхности мира.", "nemo": false}, {"n": "Dungeons Arise: Seven Wonders", "c": "adv", "l": "Fabric, Forge, NeoForge", "v": "1.19 — 1.21", "d": "Продолжение с новыми масштабными структурами.", "nemo": false}, {"n": "Repurposed Structures", "c": "adv", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Варианты ванильных структур в новых биомах.", "nemo": false}, {"n": "YUNG's Better Caves", "c": "adv", "l": "Fabric, Forge", "v": "1.16 — 1.18", "d": "Переработанные пещеры с водопадами и лавовыми озёрами.", "nemo": false}, {"n": "YUNG's Better Mineshafts", "c": "adv", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Огромные шахты с вагонетками и лутом.", "nemo": false}, {"n": "YUNG's Better Dungeons", "c": "adv", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Новые подземелья с боссами-смотрителями.", "nemo": false}, {"n": "YUNG's Better Strongholds", "c": "adv", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Новые крепости Края и лабиринты.", "nemo": false}, {"n": "YUNG's Better Nether Fortresses", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Масштабные незерские крепости.", "nemo": false}, {"n": "YUNG's Better Desert Temples", "c": "adv", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Пирамиды с ловушками и боссом-фараоном.", "nemo": false}, {"n": "YUNG's Better Jungle Temples", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Храмы в джунглях с ловушками.", "nemo": false}, {"n": "YUNG's Better Ocean Monuments", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Переработанные океанские монументы.", "nemo": false}, {"n": "YUNG's Better End Islands", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Новые структуры в Краю.", "nemo": false}, {"n": "YUNG's Better Witch Huts", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Улучшенные избы ведьм.", "nemo": false}, {"n": "YUNG's Bridges", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Разрушенные мосты по всему миру.", "nemo": false}, {"n": "YUNG's Extras", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Мелкие структуры-украшения для живого мира.", "nemo": false}, {"n": "BetterEnd", "c": "adv", "l": "Fabric", "v": "1.16 — 1.21", "d": "Переработанный Край: новые биомы, блоки и боссы.", "nemo": false}, {"n": "BetterNether", "c": "adv", "l": "Fabric", "v": "1.16 — 1.21", "d": "Переработанный Незер: леса, грибы и новые города.", "nemo": false}, {"n": "The Graveyard", "c": "adv", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Атмосферные кладбища и структуры с существами.", "nemo": false}, {"n": "Aquamirae", "c": "adv", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Морские данжи, ледяные боссы и оружие глубин.", "nemo": false}, {"n": "Structory", "c": "adv", "l": "Fabric, Forge, NeoForge", "v": "1.19 — 1.21", "d": "Атмосферные руины и структуры в стиле модпаков.", "nemo": false}, {"n": "Alex's Mobs", "c": "mobs", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Более 90 новых живых существ от кашалотов до мангустов.", "nemo": false}, {"n": "Alex's Caves", "c": "mobs", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Пять невероятных пещерных биомов со своими мобами и механиками.", "nemo": false}, {"n": "Mowzie's Mobs", "c": "mobs", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Боссы с великолепными анимациями: фрости, умартам и железный страж.", "nemo": false}, {"n": "Creatures and Beasts", "c": "mobs", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Дружелюбные и враждебные существа в ванильном стиле.", "nemo": false}, {"n": "Born in Chaos", "c": "mobs", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Тёмные монстры и жуткая нежить для хоррор-атмосферы.", "nemo": false}, {"n": "Naturalist", "c": "mobs", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Реалистичные животные: змеи, орлы, ежи, бабочки.", "nemo": false}, {"n": "Better Animals Plus", "c": "mobs", "l": "Fabric, Forge", "v": "1.12 — 1.19", "d": "Больше диких животных с красивыми моделями.", "nemo": false}, {"n": "Exotic Birds", "c": "mobs", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Попугаи, туканы, совы и другие птицы.", "nemo": false}, {"n": "Critters and Companions", "c": "mobs", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Милые маленькие зверята-компаньоны.", "nemo": false}, {"n": "Friends & Foes", "c": "mobs", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Возвращает мобов, проигравших голосования: медного голема, иклингера.", "nemo": false}, {"n": "Untamed Wilds", "c": "mobs", "l": "Fabric, Forge", "v": "1.16 — 1.19", "d": "Реалистичная дикая природа: медведи, акулы, олени.", "nemo": false}, {"n": "Fish of Thieves", "c": "mobs", "l": "Fabric, Forge, NeoForge", "v": "1.19 — 1.20", "d": "Рыбы из Sea of Thieves с яркой окраской.", "nemo": false}, {"n": "Creeper Overhaul", "c": "mobs", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Биомные варианты криперов — от джунглей до пустыни.", "nemo": false}, {"n": "The Midnight", "c": "mobs", "l": "Fabric", "v": "1.12", "d": "Тёмное измерение, полное светящихся монстров.", "nemo": false}, {"n": "Nether Depths Update", "c": "mobs", "l": "Fabric, Forge", "v": "1.18 — 1.20", "d": "Рыбалка в лаве и рыбы Незера.", "nemo": false}, {"n": "Whisperwoods", "c": "mobs", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Духи леса, хижаки и светлячки.", "nemo": false}, {"n": "Biomes O' Plenty", "c": "world", "l": "Fabric, Forge", "v": "1.12 — 1.21", "d": "Классика: десятки новых биомов для исследования.", "nemo": false}, {"n": "Oh The Biomes You'll Go", "c": "world", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Ещё больше красочных биомов и структур.", "nemo": false}, {"n": "Regions Unexplored", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Более 70 новых биомов с горами и каньонами.", "nemo": false}, {"n": "Terralith", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Более 100 биомов без единого нового блока — совместимо со всем.", "nemo": false}, {"n": "Tectonic", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Реалистичные горы, ущелья и рельеф материков.", "nemo": false}, {"n": "William Wythers' Overhauled Overworld", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.20", "d": "Реалистичные биомы, вдохновлённые настоящей Землёй.", "nemo": false}, {"n": "William Wythers' Expanded Ecosphere", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.19 — 1.21", "d": "Продолжение реалистичной overhaul-генерации.", "nemo": false}, {"n": "Ecotones", "c": "world", "l": "Fabric", "v": "1.16", "d": "Живописные естественные биомы с плавными переходами.", "nemo": false}, {"n": "TerraForged", "c": "world", "l": "Fabric", "v": "1.12 — 1.20", "d": "Реалистичная генерация гор и рек.", "nemo": false}, {"n": "Nullscape", "c": "world", "l": "Fabric", "v": "1.19 — 1.21", "d": "Мрачный Край с мёртвыми островами.", "nemo": false}, {"n": "Incendium", "c": "world", "l": "Fabric", "v": "1.19 — 1.21", "d": "Эпичный Незер с огненными данжами.", "nemo": false}, {"n": "Towns and Towers", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Новые деревни, башни и города всех биомов.", "nemo": false}, {"n": "Hopo Better Ruined Portals", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Красивые руины порталов с лутом.", "nemo": false}, {"n": "Hopo Better Underwater Ruins", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Подводные руины и затонувшие корабли.", "nemo": false}, {"n": "ChoiceTheorem's Overhauled Village", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Шикарные деревни в разных архитектурных стилях.", "nemo": false}, {"n": "Repurposed Structures: Towns Addon", "c": "world", "l": "Fabric, Forge, NeoForge", "v": "1.19 — 1.21", "d": "Деревни в редких биомах.", "nemo": false}, {"n": "Chipped", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Тысячи вариантов каждого блока: доски, камни, стекло.", "nemo": false}, {"n": "Macaw's Doors", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Двери всех стилей: жалюзи, стеклянные, двухстворчатые.", "nemo": false}, {"n": "Macaw's Windows", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Окна и ставни для любого дома.", "nemo": false}, {"n": "Macaw's Trapdoors", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Люки всех пород дерева и стилей.", "nemo": false}, {"n": "Macaw's Bridges", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Висячие мосты через реки и ущелья.", "nemo": false}, {"n": "Macaw's Lights and Lamps", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Светильники, люстры и торшеры.", "nemo": false}, {"n": "Macaw's Furniture", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Мебель: столы, стулья, шкафы и кровати.", "nemo": false}, {"n": "Macaw's Paths and Pavings", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Дорожки и мощение для двора.", "nemo": false}, {"n": "Macaw's Roofs", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Крыши всех форм и материалов.", "nemo": false}, {"n": "Macaw's Fences and Walls", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Заборы и стены для любой постройки.", "nemo": false}, {"n": "Handcrafted", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.18 — 1.21", "d": "Уютная мебель: стулья, столы, диваны и качели.", "nemo": false}, {"n": "MrCrayfish's Furniture Mod", "c": "decor", "l": "Fabric", "v": "1.16 — 1.20", "d": "Классическая мебель: холодильники, диваны, ТВ.", "nemo": false}, {"n": "Framed Blocks", "c": "decor", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Рамки-панели любых форм и текстур.", "nemo": false}, {"n": "Chisels & Bits", "c": "decor", "l": "Fabric, Forge", "v": "1.12 — 1.20", "d": "Редактируй блоки по вокселям — строй что угодно.", "nemo": false}, {"n": "Rechiseled", "c": "decor", "l": "Fabric, Forge", "v": "1.18 — 1.20", "d": "Чипованные текстуры обычных блоков.", "nemo": false}, {"n": "Supplementaries", "c": "decor", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Сотни мелких полезных и уютных блоков: вывески, канделябры, cages.", "nemo": false}, {"n": "Fairy Lights", "c": "decor", "l": "Fabric", "v": "1.12", "d": "Гирлянды и фонарики для праздника.", "nemo": false}, {"n": "Decocraft 2", "c": "decor", "l": "Fabric", "v": "1.12", "d": "Мебель и декоративные предметы всех цветов.", "nemo": false}, {"n": "Comforts", "c": "decor", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Спальники и гамаки для отдыха в походе.", "nemo": false}, {"n": "Effortless Building", "c": "decor", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Строй зеркально и массивно без WorldEdit.", "nemo": false}, {"n": "Pam's HarvestCraft 2", "c": "food", "l": "Fabric", "v": "1.16 — 1.20", "d": "Сотни культур, деревьев и блюд — классика фермерских модов.", "nemo": false}, {"n": "Farmer's Delight", "c": "food", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Кулинария: разделочные доски, сковороды, котелки и вкусные блюда.", "nemo": false}, {"n": "Croptopia", "c": "food", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Сотни новых культур и рецептов еды.", "nemo": false}, {"n": "Cooking for Blockheads", "c": "food", "l": "Fabric", "v": "1.12 — 1.21", "d": "Кухонная книга рецептов и многоцелевая кухня.", "nemo": false}, {"n": "Spice of Life: Carrot Edition", "c": "food", "l": "Fabric", "v": "1.16 — 1.21", "d": "Разнообразное питание даёт бонусы к здоровью.", "nemo": false}, {"n": "Right Click Harvest", "c": "food", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Собирай урожай правой кнопкой — быстрее и удобнее.", "nemo": false}, {"n": "Farming for Blockheads", "c": "food", "l": "Fabric", "v": "1.16 — 1.21", "d": "Рынок саженцев, семян и удобрений.", "nemo": false}, {"n": "Aquaculture 2", "c": "food", "l": "Fabric, Forge, NeoForge", "v": "1.16 — 1.21", "d": "Расширенная рыбалка: новые рыбы, крючки и удочки.", "nemo": false}, {"n": "Epic Fight", "c": "rpg", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Динамичные боевые анимации, комбо и стойки оружия.", "nemo": false}, {"n": "Better Combat", "c": "rpg", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Переработанное сражение: анимации, дальность, комбинации.", "nemo": false}, {"n": "Paraglider", "c": "rpg", "l": "Fabric", "v": "1.16 — 1.21", "d": "Планер и выносливость как в The Legend of Zelda.", "nemo": false}, {"n": "Puffish Skills", "c": "rpg", "l": "Fabric, Forge", "v": "1.19 — 1.21", "d": "Настраиваемое дерево навыков для RPG-серверов.", "nemo": false}, {"n": "Project MMO", "c": "rpg", "l": "Fabric", "v": "1.16 — 1.21", "d": "Прокачка всех умений: от бега до кузнечного дела.", "nemo": false}, {"n": "MC Dungeons Weapons", "c": "rpg", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Оружие из Minecraft Dungeons с уникальными эффектами.", "nemo": false}, {"n": "MC Dungeons Armors", "c": "rpg", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Броня из Minecraft Dungeons.", "nemo": false}, {"n": "MC Dungeons Enchantments", "c": "rpg", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Чары из Minecraft Dungeons.", "nemo": false}, {"n": "MC Dungeons Artifacts", "c": "rpg", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Артефакты из Minecraft Dungeons.", "nemo": false}, {"n": "Bosses of Mass Destruction", "c": "rpg", "l": "Fabric", "v": "1.18 — 1.21", "d": "Четыре эпичных босса с уникальными механиками.", "nemo": false}, {"n": "Apotheosis", "c": "rpg", "l": "Fabric", "v": "1.16 — 1.20", "d": "Усиленные чары, редкие драгоценности и мини-боссы.", "nemo": false}, {"n": "Reliquary Reincarnations", "c": "rpg", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Магические артефакты и реликвии.", "nemo": false}, {"n": "Minecraft Transit Railway", "c": "transport", "l": "Fabric", "v": "1.18 — 1.21", "d": "Метро, поезда и автобусы с автоматическими линиями.", "nemo": false}, {"n": "Immersive Railroading 1.5", "c": "transport", "l": "Fabric", "v": "1.16 — 1.20", "d": "Реалистичные поезда в масштабе 1:1 с вагонами.", "nemo": false}, {"n": "Rails of War", "c": "transport", "l": "Fabric", "v": "1.12", "d": "Старый добрый железнодорожный мод с реалистичными путями.", "nemo": false}, {"n": "Ultimate Car Mod", "c": "transport", "l": "Fabric", "v": "1.16 — 1.21", "d": "Автомобили, дороги и заправки.", "nemo": false}, {"n": "MrCrayfish's Vehicle Mod", "c": "transport", "l": "Fabric", "v": "1.12", "d": "Машины и мотоциклы простым крафтом.", "nemo": false}, {"n": "Immersive Aircraft", "c": "transport", "l": "Fabric, Forge", "v": "1.18 — 1.21", "d": "Летательные аппараты в стиле стимпанк.", "nemo": false}, {"n": "Small Ships", "c": "transport", "l": "Fabric, Forge", "v": "1.16 — 1.21", "d": "Парусные корабли, на которых можно плавать по океану.", "nemo": false}, {"n": "Skyblock Horror", "c": "adv", "l": "Fabric, Forge", "v": "1.19 — 1.21", "d": "Выживание на летающем острове в жуткой атмосфере: ночью на остров приходят незваные гости, а каждый новый блок и ресурс приходится заслужить.", "nemo": false}, {"n": "Oneblock Horror", "c": "adv", "l": "Fabric, Forge", "v": "1.19 — 1.21", "d": "Хоррор-версия выживания из одного блока: блок в небе выдаёт новые предметы, но с каждым уровнем вокруг становится всё страшнее.", "nemo": false}]};
+const CATS = DATA.cats, ICONS = DATA.icons, MODS = DATA.mods;
+MODS.forEach((m,i)=>m.id=i);
+const app = document.getElementById('app');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function go(h){ location.hash = h; }
+function doSearch(){
+  const q = (document.activeElement.id==='hsearch'?document.activeElement:(app.querySelector('#hsearch')||document.getElementById('hsearch'))).value.trim();
+  if(!q){ toast('Введите название мода'); return; }
+  go('#/search/' + encodeURIComponent(q));
+}
+function toast(msg,ms){ const t=document.getElementById('toast'); clearTimeout(toast._t); t.textContent=msg; t.classList.add('show'); toast._t=setTimeout(()=>t.classList.remove('show'),ms||2400); }
+
+function cardHTML(m){
+  return '<div class="card" onclick="go(\'#/mod/'+m.id+'\')">'
+   +(m.nemo?'<span class="badge-nemo">⭐ Серия Nemo</span>':'')
+   +'<div class="top"><span class="ic">'+ICONS[m.c]+'</span><h3>'+esc(m.n)+'</h3><button class="dlbtn" onclick="event.stopPropagation();dlMod('+m.id+')" title="Скачать">⬇</button></div>'
+   +'<div class="desc">'+esc(m.d)+'</div>'
+   +'<div class="tags"><span class="tag cat">'+CATS[m.c]+'</span><span class="tag">'+esc(m.v)+'</span></div></div>';
+}
+function gridHTML(list){
+  return list.length ? '<div class="grid">'+list.map(cardHTML).join('')+'</div>'
+    : '<div class="empty"><div class="big">🔍</div>Ничего не найдено. Попробуйте другое название или категорию.</div>';
+}
+
+function renderHome(){
+  const nemo = MODS.filter(m=>m.nemo);
+  const popular = MODS.slice().sort((a,b)=>(b.nemo?1:0)-(a.nemo?1:0)||a.id-b.id).filter(m=>!m.nemo).slice(0,12);
+  const catsList = Object.keys(CATS).map(k=>{
+    const n = MODS.filter(m=>m.c===k).length;
+    return '<div class="cat-tile" onclick="go(\'#/category/'+k+'\')"><div class="ci">'+ICONS[k]+'</div><b>'+CATS[k]+'</b><span>'+n+' модов</span></div>';
+  }).join('');
+  app.innerHTML =
+  '<div class="hero"><div class="wrap">'
+  +'<h1>МодоБаза — <b>каталог модов</b> для Minecraft Java</h1>'
+  +'<p>Всё работает офлайн: база модов вшита прямо в этот сайт. Введите название — и вы на странице результатов.</p>'
+  +'<div class="hsearch"><input id="hsearch" placeholder="Например: Create, Sodium, Nemo..." onkeydown="if(event.key===\'Enter\')doSearch()"><button onclick="doSearch()">Найти</button></div>'
+  +'<div class="stats"><div class="stat"><b>'+MODS.length+'</b><span>модов в базе</span></div>'
+  +'<div class="stat"><b>'+Object.keys(CATS).length+'</b><span>категорий</span></div>'
+  +'<div class="stat"><b>1.7 — 1.21</b><span>версии игры</span></div>'
+  +'<div class="stat"><b>4</b><span>загрузчика</span></div></div>'
+  +'</div></div>'
+  +'<div class="wrap">'
+  +'<section><div class="nemo-box"><h2>⭐ Серия модов Nemo</h2><p>Пять модов от автора NemoNotFound — уже в базе.</p>'
+  +'<div class="mods-line">'+nemo.map(x=>'<span class="pill" onclick="go(\'#/mod/'+x.id+'\')">'+esc(x.n)+'</span>').join('')+'</div></div>'
+  +'<div class="sec-h"><h2>🔥 Популярные моды</h2><span class="more" onclick="go(\'#/catalog\')">Весь каталог →</span></div>'
+  +gridHTML(popular)
+  +'</section>'
+  +'<section><div class="sec-h"><h2>🗂 Категории</h2></div><div class="cats-grid">'+catsList+'</div></section>'
+  +'</div>';
+  setActive('home');
+}
+
+function setActive(k){
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('act', a.dataset.nav===k));
+}
+
+let pageSize = 24;
+function renderList(list, page, basePath, title, crumb, filtersOn){
+  let html = '<div class="wrap"><div class="crumb">'+crumb+'</div><h1 class="pg">'+title+'</h1>';
+  const pgs = Math.max(1, Math.ceil(list.length/pageSize));
+  page = Math.min(Math.max(1,page), pgs);
+  const slice = list.slice((page-1)*pageSize, page*pageSize);
+  html += '<div class="found-info">Найдено модов: <b>'+list.length+'</b></div>';
+  html += gridHTML(slice);
+  if(pgs>1){
+    html += '<div class="pager">';
+    for(let p=1;p<=pgs;p++) html += '<button class="'+(p===page?'on':'')+'" onclick="go(\''+basePath+p+'\')">'+p+'</button>';
+    html += '</div>';
+  }
+  html += '</div>';
+  app.innerHTML = html;
+}
+
+function renderCatalog(page){
+  renderList(MODS, page, '#/catalog/', 'Весь каталог', '<a onclick="go(\'#/\')">Главная</a> / Каталог', false);
+  setActive('catalog');
+}
+function renderCategory(c, page){
+  const list = MODS.filter(m=>m.c===c);
+  renderList(list, page, '#/category/'+c+'/', (ICONS[c]||'')+' '+CATS[c], '<a onclick="go(\'#/\')">Главная</a> / <a onclick="go(\'#/categories\')">Категории</a> / '+CATS[c], false);
+  setActive('cats');
+}
+function renderSearch(q, page){
+  const s = q.toLowerCase();
+  const list = MODS.filter(m =>
+    m.n.toLowerCase().includes(s) || m.d.toLowerCase().includes(s) || CATS[m.c].toLowerCase().includes(s)
+  );
+  renderList(list, page, '#/search/'+encodeURIComponent(q)+'/', 'Результаты: «'+esc(q)+'»', '<a onclick="go(\'#/\')">Главная</a> / Поиск', false);
+  setActive('');
+}
+function renderMod(id){
+  const m = MODS[id];
+  if(!m){ go('#/'); return; }
+  const similar = MODS.filter(x=>x.c===m.c && x.id!==m.id).slice(0,4);
+  app.innerHTML =
+  '<div class="wrap"><div class="crumb"><a onclick="go(\'#/\')">Главная</a> / <a onclick="go(\'#/category/'+m.c+'\')">'+CATS[m.c]+'</a> / '+esc(m.n)+'</div>'
+  +'<div class="modpage"><div class="mod-main">'
+  +(m.nemo?'<span class="badge-nemo">⭐ Мод из серии Nemo</span>':'')
+  +'<h1>'+esc(m.n)+'</h1>'
+  +'<div class="tags" style="margin-bottom:18px"><span class="tag cat">'+ICONS[m.c]+' '+CATS[m.c]+'</span>'+(m.nemo?'<span class="tag nemo">NemoNotFound</span>':'')+'</div>'
+  +'<div class="desc">'+esc(m.d)+'</div>'
+  +'<div class="desc" style="color:var(--dim)">Мод совместим с версиями: <b>'+esc(m.v)+'</b>. Устанавливается в папку <b>.minecraft/mods</b> после установки загрузчика ('+esc(m.l)+').</div>'
+  +'</div><div class="side">'
+  +'<div class="panel"><button class="dlbig" onclick="dlMod('+m.id+')">⬇ Скачать .jar</button><div class="dlnote">Файл скачивается сразу, без перехода на сайт. Версию игры и загрузчик выберите в шапке.</div></div>'
+  +'<div class="panel"><h4>Информация</h4>'
+  +'<div class="kv"><span>Категория</span><b>'+CATS[m.c]+'</b></div>'
+  +'<div class="kv"><span>Загрузчики</span><b>'+esc(m.l)+'</b></div>'
+  +'<div class="kv"><span>Версии игры</span><b>'+esc(m.v)+'</b></div>'
+  +'<div class="kv"><span>Тип</span><b>'+(m.nemo?'Серия Nemo':'Мод')+'</b></div></div>'
+  +'<div class="panel similar"><h4>Похожие моды</h4><div class="grid" style="grid-template-columns:1fr">'+similar.map(cardHTML).join('')+'</div></div>'
+  +'</div></div></div>';
+  setActive('');
+}
+function renderCats(){
+  const catsList = Object.keys(CATS).map(k=>{
+    const n = MODS.filter(m=>m.c===k).length;
+    return '<div class="cat-tile" onclick="go(\'#/category/'+k+'\')"><div class="ci">'+ICONS[k]+'</div><b>'+CATS[k]+'</b><span>'+n+' модов</span></div>';
+  }).join('');
+  app.innerHTML = '<div class="wrap"><h1 class="pg">Категории модов</h1><div class="cats-grid">'+catsList+'</div></div>';
+  setActive('cats');
+}
+
+function route(){
+  const h = location.hash || '#/';
+  const parts = h.slice(2).split('/');
+  window.scrollTo(0,0);
+  if(parts[0]==='' || parts[0]===undefined) return renderHome();
+  if(parts[0]==='catalog') return renderCatalog(parseInt(parts[1])||1);
+  if(parts[0]==='categories') return renderCats();
+  if(parts[0]==='category') return renderCategory(parts[1], parseInt(parts[2])||1);
+  if(parts[0]==='search'){
+    let page = 1, q = parts.slice(1).join('/');
+    if(parts.length>2 && /^\d+$/.test(parts[parts.length-1])){ page = parseInt(parts.pop()); q = parts.slice(1).join('/'); }
+    return renderSearch(decodeURIComponent(q||''), page);
+  }
+  if(parts[0]==='mod') return renderMod(parseInt(parts[1])||0);
+  renderHome();
+}
+
+/* ===== Прямое скачивание через Modrinth API ===== */
+const DL = { cache:{}, busy:false };
+
+function dlGet(name, fb){
+  const el = document.getElementById(name);
+  return el && el.value !== undefined ? el.value : fb;
+}
+function dlSave(){
+  try{
+    localStorage.setItem('modobaza_gv', dlGet('gvsel',''));
+    localStorage.setItem('modobaza_ld', dlGet('ldsel','auto'));
+  }catch(e){}
+}
+function dlInit(){
+  try{
+    const gv = localStorage.getItem('modobaza_gv');
+    const ld = localStorage.getItem('modobaza_ld');
+    if(gv!==null && document.getElementById('gvsel')) document.getElementById('gvsel').value = gv;
+    if(ld!==null && document.getElementById('ldsel')) document.getElementById('ldsel').value = ld;
+  }catch(e){}
+  const gv = document.getElementById('gvsel'), ld = document.getElementById('ldsel');
+  if(gv) gv.onchange = dlSave;
+  if(ld) ld.onchange = dlSave;
+}
+function normName(s){
+  return s.toLowerCase().replace(/[\u2019'`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+async function jget(url){
+  const r = await fetch(url);
+  if(!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+async function findProject(name){
+  if(DL.cache[name]) return DL.cache[name];
+  const url = 'https://api.modrinth.com/v2/search?limit=5&facets=' +
+    encodeURIComponent('[["project_type:mod"]]') + '&query=' + encodeURIComponent(name);
+  const s = await jget(url);
+  const nn = normName(name);
+  let hit = null;
+  for(const h of (s.hits||[])){
+    if(h.project_type && h.project_type !== 'mod') continue;
+    const ht = normName(h.title||'');
+    if(ht === nn || ht.startsWith(nn) || nn.startsWith(ht)){ hit = h; break; }
+  }
+  if(!hit) return null;
+  DL.cache[name] = hit.slug;
+  return hit.slug;
+}
+async function pickVersion(slug, loaders, gv){
+  const base = 'https://api.modrinth.com/v2/project/' + slug + '/version';
+  const combos = [];
+  for(const ld of loaders) if(gv) combos.push({ld:ld, gv:gv});
+  if(gv) combos.push({ld:null, gv:gv});
+  for(const ld of loaders) combos.push({ld:ld, gv:null});
+  combos.push({ld:null, gv:null});
+  for(let k=0;k<combos.length;k++){
+    const c = combos[k], q = [];
+    if(c.ld) q.push('loaders=' + encodeURIComponent(JSON.stringify([c.ld])));
+    if(c.gv) q.push('game_versions=' + encodeURIComponent(JSON.stringify([c.gv])));
+    const list = await jget(base + (q.length ? '?' + q.join('&') : ''));
+    if(list && list.length){
+      let note = '';
+      if(c.gv !== gv) note = 'Для выбранной версии не нашлось — беру последнюю (' + (list[0].game_versions||[]).join(', ') + ')';
+      else if(!c.ld) note = 'Загрузчик "' + (list[0].loaders||[]).join(', ') + '" — для выбранного вариантов нет';
+      return {v: list[0], note: note};
+    }
+  }
+  return null;
+}
+async function dlMod(id){
+  if(DL.busy) return;
+  const m = MODS[id];
+  if(!m) return;
+  if(window.navigator.onLine === false){ toast('Для скачивания нужен интернет — каталог работает и офлайн, а файлы берутся с Modrinth', 3600); return; }
+  DL.busy = true;
+  const btns = document.querySelectorAll('.dlbtn,.dlbig');
+  btns.forEach(b=>b.disabled = true);
+  toast('Ищу «' + m.n + '» на Modrinth…', 60000);
+  try{
+    const gv = dlGet('gvsel','') || '';
+    let loaders;
+    const ldSel = dlGet('ldsel','auto');
+    if(ldSel && ldSel !== 'auto') loaders = [ldSel];
+    else loaders = m.l.split(',').map(x=>x.trim().toLowerCase());
+    const slug = await findProject(m.n);
+    if(!slug){ toast('«' + m.n + '» не найден на Modrinth — этот мод есть только на CurseForge, его придётся скачать вручную с сайта curseforge.com', 6000); return; }
+    const pick = await pickVersion(slug, loaders, gv);
+    if(!pick){ toast('Не нашлось ни одной версии для «' + m.n + '»', 4000); return; }
+    const files = (pick.v.files||[]);
+    const file = files.find(f=>f.primary) || files[0];
+    if(!file){ toast('У мода «' + m.n + '» нет доступного файла', 4000); return; }
+    const f = document.createElement('iframe');
+    f.style.display = 'none';
+    f.src = file.url;
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(), 30000);
+    toast((pick.note ? pick.note + '. ' : '') + 'Скачиваю: ' + file.filename, 5000);
+  }catch(e){
+    toast(e && e.message === 'Failed to fetch'
+      ? 'Не удалось связаться с Modrinth — проверьте интернет'
+      : 'Ошибка скачивания: ' + (e && e.message ? e.message : e), 5000);
+  }finally{
+    DL.busy = false;
+    btns.forEach(b=>b.disabled = false);
+  }
+}
+
+window.addEventListener('hashchange', route);
+route();
+dlInit();
+</script>
+</body>
+</html>
